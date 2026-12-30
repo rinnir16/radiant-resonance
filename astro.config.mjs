@@ -7,6 +7,6 @@ import { defineConfig } from 'astro/config';
 // export default defineConfig({});
 
 export default defineConfig({
-  site: 'https://rinnir.github.io',
+  site: 'https://rinnir16.github.io',
   base: '/radiant-resonance/',
 });
