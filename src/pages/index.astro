@@ -1,16 +1,68 @@
 ---
+const base = import.meta.env.BASE_URL;
+const pageTitle = "Home";
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+		<link rel="icon" href={`${base}favicon.ico`} />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
-		<h1>Astro Test 2</h1>
+		<header>
+			<h1>RINNIR</h1>
+			<p>procedural art, shaders, vj</p>
+			<nav>
+				{/* //todo: Instagram link */}
+				<a href="#">Instagram</a>
+				<a href={`${base}posts/`}>Posts</a>
+			</nav>
+		</header>
+
+		<main>
+			<section>
+				<h2>VJ Works</h2>
+				<p>Visual jockey activities, where the GLSL code visuals are driven by audio data.</p>
+
+				<article>
+					<h3>Yule.Log()</h3>
+					<p>LiveCode NYC Event, Wonderville, December 2026</p>
+					{/* //todo: performance link */}
+					<p><a href="#">Link to performance</a></p>
+					{/* //todo: image/video */}
+				</article>
+
+				<article>
+					<h3>Illuminate Passyunk</h3>
+					<p>Philadelphia, October 2026</p>
+					<p>Projection mapping, created with TouchDesigner and GLSL.</p>
+					{/* //todo: image/video */}
+				</article>
+			</section>
+
+			<section>
+				<h2>Shadertoy</h2>
+				<p>Visuals written in GLSL code.</p>
+				{/* //todo: Shadertoy link */}
+				<p><a href="#">Shadertoy</a></p>
+				{/* //todo: shader images */}
+			</section>
+
+			<section>
+				<h2>Hydra</h2>
+				<p>Visuals written in Hydra code in the browser.</p>
+				{/* //todo: image/video embeds */}
+			</section>
+
+			<section>
+				<h2>Demoscene 4K Intros</h2>
+				<p>Fun animations written in code that all fits under 4 kilobytes. Shown at demoparty events like Assembly in Finland.</p>
+				{/* //todo: image links */}
+			</section>
+		</main>
 	</body>
 </html>
