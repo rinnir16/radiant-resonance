@@ -1,6 +1,18 @@
 ---
+import { Image } from 'astro:assets';
+import impressionist from '../assets/shader_impressionist.webp';
+import ufo from '../assets/shader_ufo.webp';
+
 const base = import.meta.env.BASE_URL;
 const pageTitle = "Home";
+
+const yuleVideo = "https://livecode-media.vampire.ceo/yule-log/yule-log-01-rei_low-rinnir.mp4";
+const shadertoy = "https://www.shadertoy.com/user/rinnir";
+const hydraSketches = ["dKrVeZWIW0w3o16Y", "cjjeOdDQbL1Gu52f"];
+const intros = [
+	{ id: "fDhdHCduhe8", title: "Clouds", result: "2nd place at @Party 2026" },
+	{ id: "iKPuhrZcOmI", title: "UFO", result: "4th place at Assembly Summer 2026" },
+];
 ---
 
 <html lang="en">
@@ -39,6 +51,25 @@ const pageTitle = "Home";
 			article {
 				margin-top: 2rem;
 			}
+			.grid {
+				display: grid;
+				gap: 1rem;
+				grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+			}
+			img, video, iframe {
+				display: block;
+				width: 100%;
+				height: auto;
+				aspect-ratio: 16 / 9;
+				object-fit: cover;
+				border: 0;
+			}
+			figure {
+				margin: 0;
+			}
+			.muted {
+				color: #888;
+			}
 		</style>
 	</head>
 	<body>
@@ -47,7 +78,7 @@ const pageTitle = "Home";
 			<p>procedural art, shaders, vj ⭐</p>
 			<nav>
 				{/* //todo: Instagram link */}
-				<a href="#">Instagram</a>
+				<!-- <a href="#">Instagram</a> -->
 				<!-- <a href={`${base}posts/`}>Posts</a> -->
 			</nav>
 		</header>
@@ -59,38 +90,56 @@ const pageTitle = "Home";
 
 				<article>
 					<h3>Yule.Log()</h3>
-					<p>LiveCode NYC Event, Wonderville, December 2026</p>
-					{/* //todo: performance link */}
-					<p><a href="#">Link to performance</a></p>
-					{/* //todo: image/video */}
+					<p>LiveCode NYC Event, Wonderville, December 2026. Created with GLSL and TouchDesigner.</p>
+					<video src={`${yuleVideo}#t=0.1`} controls playsinline preload="metadata"></video>
+					<p><a href={yuleVideo}>Performance Link</a></p>
 				</article>
 
 				<article>
 					<h3>Illuminate Passyunk</h3>
-					<p>Philadelphia, October 2026</p>
-					<p>Projection mapping, created with TouchDesigner and GLSL.</p>
+					<p>Philadelphia, October 2026. Projection mapping using TouchDesigner. </p>
 					{/* //todo: image/video */}
+					<p class="muted"><em>Photos and video coming soon...</em></p>
 				</article>
 			</section>
 
 			<section>
 				<h2>Shadertoy</h2>
 				<p>Visuals written in GLSL code.</p>
-				{/* //todo: Shadertoy link */}
-				<p><a href="#">Shadertoy</a></p>
-				{/* //todo: shader images */}
+				<div class="grid">
+					<a href={shadertoy}><Image src={impressionist} width={640} alt="Impressionist shader" /></a>
+					<a href={shadertoy}><Image src={ufo} width={640} alt="UFO shader" /></a>
+				</div>
+				<p><a href={shadertoy}>Shadertoy</a></p>
 			</section>
 
 			<section>
 				<h2>Hydra</h2>
 				<p>Visuals written in Hydra code in the browser.</p>
-				{/* //todo: image/video embeds */}
+				<div class="grid">
+					{hydraSketches.map((id, i) => (
+						<div>
+							<iframe src={`https://hydra.ojack.xyz/?sketch_id=${id}`} title={`Hydra sketch ${i + 1}`} loading="lazy"></iframe>
+							<a href={`https://hydra.ojack.xyz/?sketch_id=${id}`}>Open in Hydra</a>
+						</div>
+					))}
+				</div>
 			</section>
 
 			<section>
 				<h2>Demoscene 4K Intros</h2>
 				<p>Fun animations written in code that all fits under 4 kilobytes. Shown at demoparty events like Assembly in Finland.</p>
-				{/* //todo: image links */}
+				<div class="grid">
+					{intros.map(({ id, title, result }) => (
+						<figure>
+							<a href={`https://www.youtube.com/watch?v=${id}`}>
+								<img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={`Watch the ${title} 4K intro on YouTube`} loading="lazy" />
+							</a>
+							<figcaption>{result}</figcaption>
+						</figure>
+					))}
+				</div>
+				<p><a href="https://demozoo.org/sceners/157390/">Demozoo</a></p>
 			</section>
 		</main>
 	</body>
