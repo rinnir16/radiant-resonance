@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import impressionist from '../assets/shader_impressionist.webp';
 import ufo from '../assets/shader_ufo.webp';
+import passyunk from '../assets/passyunk.webm';
 
 const base = import.meta.env.BASE_URL;
 const pageTitle = "Home";
@@ -10,8 +11,8 @@ const yuleVideo = "https://livecode-media.vampire.ceo/yule-log/yule-log-01-rei_l
 const shadertoy = "https://www.shadertoy.com/user/rinnir";
 const hydraSketches = ["dKrVeZWIW0w3o16Y", "cjjeOdDQbL1Gu52f"];
 const intros = [
-	{ id: "fDhdHCduhe8", title: "Clouds", result: "2nd place at @Party 2026" },
-	{ id: "iKPuhrZcOmI", title: "UFO", result: "4th place at Assembly Summer 2026" },
+	{ id: "fDhdHCduhe8", title: "Clouds", result: "Collecting Clouds, 2nd place at @Party 2026" },
+	{ id: "iKPuhrZcOmI", title: "UFO", result: "Messing up Cow Abduction, 4th place at Assembly Summer 2026" },
 ];
 ---
 
@@ -35,6 +36,10 @@ const intros = [
 			h1, h2, h3 {
 				font-family: ui-monospace, Consolas, monospace;
 				line-height: 1.2;
+			}
+			h2 {
+				/* color: #f2b866; */
+                color: #7ee0c3;
 			}
 			a {
 				color: #7ee0c3;
@@ -85,8 +90,8 @@ const intros = [
 
 		<main>
 			<section>
-				<h2>VJ Works</h2>
-				<p>Visual jockey activities, where the GLSL code visuals are driven by audio data.</p>
+				<h2>VJ (Visual Jockey) Works</h2>
+				<p>Live visuals for music events, made with GLSL shader code that reacts to the sound in real time.</p>
 
 				<article>
 					<h3>Yule.Log()</h3>
@@ -98,14 +103,13 @@ const intros = [
 				<article>
 					<h3>Illuminate Passyunk</h3>
 					<p>Philadelphia, October 2026. Projection mapping using TouchDesigner. </p>
-					{/* //todo: image/video */}
-					<p class="muted"><em>Photos and video coming soon...</em></p>
+					<video src={`${passyunk}#t=0.1`} controls playsinline preload="metadata"></video>
 				</article>
 			</section>
 
 			<section>
 				<h2>Shadertoy</h2>
-				<p>Visuals written in GLSL code.</p>
+				<p>Tiny animations written in GLSL code.</p>
 				<div class="grid">
 					<a href={shadertoy}><Image src={impressionist} width={640} alt="Impressionist shader" /></a>
 					<a href={shadertoy}><Image src={ufo} width={640} alt="UFO shader" /></a>
@@ -113,22 +117,10 @@ const intros = [
 				<p><a href={shadertoy}>Shadertoy</a></p>
 			</section>
 
-			<section>
-				<h2>Hydra</h2>
-				<p>Visuals written in Hydra code in the browser.</p>
-				<div class="grid">
-					{hydraSketches.map((id, i) => (
-						<div>
-							<iframe src={`https://hydra.ojack.xyz/?sketch_id=${id}`} title={`Hydra sketch ${i + 1}`} loading="lazy"></iframe>
-							<a href={`https://hydra.ojack.xyz/?sketch_id=${id}`}>Open in Hydra</a>
-						</div>
-					))}
-				</div>
-			</section>
-
-			<section>
+            <section>
 				<h2>Demoscene 4K Intros</h2>
-				<p>Fun animations written in code that all fits under 4 kilobytes. Shown at demoparty events like Assembly in Finland.</p>
+				<p>Fun small programs that generate their own visuals and music as they run, all within 4 kilobytes. 
+                    Made for competitions at demoparties, gatherings for creative coders.</p>
 				<div class="grid">
 					{intros.map(({ id, title, result }) => (
 						<figure>
@@ -139,8 +131,23 @@ const intros = [
 						</figure>
 					))}
 				</div>
-				<p><a href="https://demozoo.org/sceners/157390/">Demozoo</a></p>
+				<p><a href="https://demozoo.org/sceners/157390/">Demozoo Page</a></p>
 			</section>
+
+			<section>
+				<h2>Hydra</h2>
+				<p>Live visuals written in Hydra code in the browser.</p>
+				<div class="grid">
+					{hydraSketches.map((id, i) => (
+						<div>
+							<iframe src={`https://hydra.ojack.xyz/?sketch_id=${id}`} title={`Hydra sketch ${i + 1}`} loading="lazy"></iframe>
+							<a href={`https://hydra.ojack.xyz/?sketch_id=${id}`}>Open in Hydra</a>
+						</div>
+					))}
+				</div>
+			</section>
+
+			
 		</main>
 	</body>
 </html>
